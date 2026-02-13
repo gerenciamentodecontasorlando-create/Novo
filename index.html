@@ -1,0 +1,1275 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BTX Dental • Dashboard</title>
+  <style>
+    :root{
+      --bg: #0e0f13;
+      --panel: rgba(255,255,255,.08);
+      --card: rgba(255,255,255,.92);
+      --card2: rgba(255,255,255,.86);
+      --ink: #111827;
+      --muted: rgba(17,24,39,.65);
+      --muted2: rgba(17,24,39,.45);
+      --line: rgba(17,24,39,.10);
+      --shadow: 0 18px 40px rgba(0,0,0,.18);
+      --shadow2: 0 10px 25px rgba(0,0,0,.12);
+      --radius: 26px;
+      --radius2: 18px;
+
+      --sky: #56B6FF;
+      --sky2: #2F8CFF;
+      --mint: #7CF0C8;
+      --pink: #FF7BB0;
+      --amber: #FFD27A;
+      --violet: #B692FF;
+
+      --font: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+    }
+
+    *{ box-sizing:border-box; }
+    body{
+      margin:0;
+      font-family: var(--font);
+      background:
+        radial-gradient(1000px 600px at 20% 20%, rgba(86,182,255,.20), transparent 60%),
+        radial-gradient(900px 540px at 80% 35%, rgba(255,123,176,.16), transparent 55%),
+        radial-gradient(900px 520px at 50% 90%, rgba(124,240,200,.14), transparent 55%),
+        linear-gradient(120deg, #0a0b0f, #121424 55%, #0b0c12);
+      min-height:100vh;
+      color:#fff;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:26px;
+    }
+
+    .shell{
+      width:min(1180px, 100%);
+      background: rgba(255,255,255,.08);
+      border: 1px solid rgba(255,255,255,.14);
+      border-radius: 34px;
+      box-shadow: var(--shadow);
+      padding: 18px;
+      backdrop-filter: blur(14px);
+    }
+
+    .app{
+      display:grid;
+      grid-template-columns: 92px 1fr;
+      gap: 16px;
+      align-items:stretch;
+    }
+
+    /* Sidebar */
+    .sidebar{
+      background: rgba(255,255,255,.08);
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 26px;
+      padding: 14px 12px;
+      display:flex;
+      flex-direction:column;
+      gap: 14px;
+      align-items:center;
+      position:relative;
+      overflow:hidden;
+    }
+    .brand{
+      width: 46px; height: 46px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, rgba(86,182,255,.95), rgba(182,146,255,.95));
+      display:grid;
+      place-items:center;
+      box-shadow: 0 10px 22px rgba(0,0,0,.22);
+      font-weight: 900;
+      letter-spacing: .5px;
+      user-select:none;
+    }
+    .sbtn{
+      width: 48px; height: 48px;
+      border-radius: 18px;
+      border: 1px solid rgba(255,255,255,.14);
+      background: rgba(255,255,255,.08);
+      display:grid;
+      place-items:center;
+      cursor:pointer;
+      transition: transform .18s ease, background .18s ease;
+      position:relative;
+    }
+    .sbtn:hover{ transform: translateY(-2px); background: rgba(255,255,255,.12); }
+    .sbtn.active{ background: rgba(255,255,255,.18); border-color: rgba(255,255,255,.22); }
+    .sbtn span{
+      width: 18px; height: 18px;
+      display:block;
+      opacity:.92;
+      filter: drop-shadow(0 8px 12px rgba(0,0,0,.18));
+      background: currentColor;
+      mask: var(--icon) center / contain no-repeat;
+      -webkit-mask: var(--icon) center / contain no-repeat;
+    }
+    .spacer{ flex: 1; }
+    .avatar{
+      width: 48px; height: 48px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, rgba(255,255,255,.25), rgba(255,255,255,.08));
+      border: 1px solid rgba(255,255,255,.14);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      overflow:hidden;
+      position:relative;
+    }
+    .avatar::after{
+      content:"";
+      position:absolute; inset:0;
+      background: radial-gradient(circle at 30% 30%, rgba(255,255,255,.35), transparent 55%);
+      pointer-events:none;
+    }
+
+    /* Main container */
+    .main{
+      background: rgba(255,255,255,.10);
+      border: 1px solid rgba(255,255,255,.14);
+      border-radius: 26px;
+      padding: 14px;
+      display:flex;
+      flex-direction:column;
+      gap: 12px;
+      overflow:hidden;
+    }
+
+    /* Topbar */
+    .topbar{
+      display:flex;
+      align-items:center;
+      gap: 10px;
+      padding: 10px 10px 6px 10px;
+    }
+    .search{
+      flex:1;
+      display:flex;
+      align-items:center;
+      gap: 10px;
+      background: rgba(255,255,255,.94);
+      border: 1px solid rgba(17,24,39,.10);
+      border-radius: 20px;
+      padding: 10px 12px;
+      box-shadow: var(--shadow2);
+      color: var(--ink);
+    }
+    .search input{
+      border:0;
+      outline:0;
+      width:100%;
+      font-size: 14px;
+      background:transparent;
+      color: var(--ink);
+    }
+    .chip{
+      display:flex;
+      align-items:center;
+      gap: 8px;
+      padding: 10px 12px;
+      border-radius: 18px;
+      border: 1px solid rgba(255,255,255,.16);
+      background: rgba(255,255,255,.10);
+      cursor:pointer;
+      user-select:none;
+      transition: transform .18s ease, background .18s ease;
+    }
+    .chip:hover{ transform: translateY(-2px); background: rgba(255,255,255,.14); }
+    .dot{
+      width: 9px; height: 9px; border-radius: 999px;
+      background: var(--mint);
+      box-shadow: 0 0 0 4px rgba(124,240,200,.18);
+    }
+    .tiny{
+      font-size: 12px;
+      opacity: .92;
+    }
+
+    /* Content grid */
+    .grid{
+      display:grid;
+      grid-template-columns: 1.35fr .85fr;
+      gap: 12px;
+      align-items:stretch;
+    }
+
+    .card{
+      background: var(--card);
+      border: 1px solid rgba(17,24,39,.10);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow2);
+      color: var(--ink);
+      overflow:hidden;
+    }
+    .card.pad{ padding: 16px; }
+    .cardTitle{
+      font-weight: 800;
+      letter-spacing: .2px;
+      margin:0;
+    }
+    .muted{
+      color: var(--muted);
+      font-size: 12.5px;
+      line-height: 1.35;
+    }
+    .row{
+      display:flex;
+      gap: 12px;
+      align-items:stretch;
+    }
+    .row > * { flex: 1; }
+
+    /* Hero block */
+    .hero{
+      display:flex;
+      flex-direction:column;
+      gap: 12px;
+      padding: 16px;
+    }
+    .greet{
+      display:flex;
+      align-items:flex-start;
+      justify-content:space-between;
+      gap: 12px;
+    }
+    .greet h2{
+      margin:0;
+      font-size: 18px;
+      font-weight: 900;
+    }
+    .greet .name{
+      color: #1a2bff;
+      background: linear-gradient(90deg, var(--sky2), var(--violet));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .kpis{
+      display:grid;
+      grid-template-columns: 1.1fr 1fr 1fr;
+      gap: 12px;
+      align-items:stretch;
+    }
+    .kpi{
+      background: rgba(17,24,39,.03);
+      border: 1px solid rgba(17,24,39,.08);
+      border-radius: 18px;
+      padding: 12px;
+      display:flex;
+      flex-direction:column;
+      gap: 6px;
+      position:relative;
+      overflow:hidden;
+    }
+    .kpi::after{
+      content:"";
+      position:absolute; inset:auto -40px -40px auto;
+      width: 140px; height: 140px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 30% 30%, rgba(86,182,255,.32), transparent 60%);
+      transform: rotate(20deg);
+      pointer-events:none;
+    }
+    .big{
+      font-size: 28px;
+      font-weight: 950;
+      letter-spacing: .2px;
+      margin:0;
+    }
+    .pill{
+      display:inline-flex;
+      align-items:center;
+      gap: 6px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      width: fit-content;
+      border: 1px solid rgba(17,24,39,.08);
+      background: rgba(255,255,255,.75);
+    }
+    .pill.up{ color: #0b7a4a; }
+    .pill.down{ color: #a5003a; }
+    .miniIcon{
+      width: 14px; height: 14px;
+      display:block;
+      background: currentColor;
+      mask: var(--mini) center / contain no-repeat;
+      -webkit-mask: var(--mini) center / contain no-repeat;
+      opacity:.9;
+    }
+
+    .heroCanvas{
+      display:grid;
+      grid-template-columns: 1fr 260px;
+      gap: 12px;
+      align-items:stretch;
+    }
+    .toothArt{
+      border-radius: 22px;
+      border: 1px solid rgba(17,24,39,.10);
+      background:
+        radial-gradient(320px 180px at 30% 35%, rgba(86,182,255,.28), transparent 60%),
+        radial-gradient(280px 160px at 70% 65%, rgba(255,123,176,.22), transparent 60%),
+        linear-gradient(180deg, rgba(255,255,255,.94), rgba(255,255,255,.86));
+      position:relative;
+      overflow:hidden;
+      min-height: 170px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding: 10px;
+    }
+    .toothRing{
+      width: 150px; height: 150px;
+      border-radius: 999px;
+      background:
+        radial-gradient(circle at 50% 50%, rgba(255,255,255,.95), rgba(255,255,255,.55)),
+        conic-gradient(from 40deg, rgba(86,182,255,.85), rgba(182,146,255,.85), rgba(255,123,176,.75), rgba(124,240,200,.75), rgba(86,182,255,.85));
+      filter: drop-shadow(0 20px 30px rgba(0,0,0,.16));
+      display:grid;
+      place-items:center;
+      border: 1px solid rgba(17,24,39,.10);
+      position:relative;
+    }
+    .tooth{
+      width: 64px; height: 84px;
+      background: linear-gradient(180deg, #ffffff, #e9eef8);
+      border-radius: 28px 28px 22px 22px;
+      position:relative;
+      box-shadow: inset 0 -10px 18px rgba(0,0,0,.08);
+      border: 1px solid rgba(17,24,39,.10);
+    }
+    .tooth:before{
+      content:"";
+      position:absolute;
+      left: 6px; right: 6px; top: 10px; height: 26px;
+      border-radius: 20px;
+      background: radial-gradient(circle at 30% 20%, rgba(86,182,255,.20), transparent 65%);
+    }
+    .tooth:after{
+      content:"";
+      position:absolute;
+      left: 10px; right: 10px; bottom: -18px; height: 40px;
+      border-radius: 16px;
+      background: linear-gradient(180deg, #f8fbff, #dde6f5);
+      transform: rotate(6deg);
+      opacity:.95;
+    }
+
+    /* Schedule (right top) */
+    .scheduleHeader{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      margin-bottom: 8px;
+    }
+    .monthNav{
+      display:flex;
+      align-items:center;
+      gap: 8px;
+      user-select:none;
+    }
+    .navBtn{
+      width: 34px; height: 34px;
+      border-radius: 14px;
+      border: 1px solid rgba(17,24,39,.10);
+      background: rgba(17,24,39,.03);
+      display:grid;
+      place-items:center;
+      cursor:pointer;
+      transition: transform .18s ease;
+    }
+    .navBtn:hover{ transform: translateY(-2px); }
+    .cal{
+      display:grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 6px;
+      padding: 8px 2px 0 2px;
+    }
+    .dow{
+      font-size: 11px;
+      color: var(--muted2);
+      text-align:center;
+      font-weight: 800;
+      padding: 4px 0;
+    }
+    .day{
+      font-size: 12px;
+      text-align:center;
+      padding: 8px 0;
+      border-radius: 12px;
+      border: 1px solid transparent;
+      cursor:pointer;
+      user-select:none;
+    }
+    .day:hover{
+      background: rgba(86,182,255,.10);
+      border-color: rgba(86,182,255,.18);
+    }
+    .day.muted{ color: rgba(17,24,39,.35); }
+    .day.today{
+      background: rgba(47,140,255,.14);
+      border-color: rgba(47,140,255,.25);
+      font-weight: 900;
+    }
+    .upcoming{
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed rgba(17,24,39,.15);
+    }
+    .upItem{
+      display:flex;
+      gap: 10px;
+      align-items:center;
+      padding: 10px;
+      border-radius: 18px;
+      background: rgba(17,24,39,.03);
+      border: 1px solid rgba(17,24,39,.08);
+    }
+    .badge{
+      width: 36px; height: 36px;
+      border-radius: 14px;
+      display:grid;
+      place-items:center;
+      background: rgba(86,182,255,.18);
+      border: 1px solid rgba(86,182,255,.25);
+    }
+
+    /* Bottom grid */
+    .bottom{
+      display:grid;
+      grid-template-columns: 1fr 1fr .85fr;
+      gap: 12px;
+      align-items:stretch;
+      margin-top: 12px;
+    }
+
+    /* Patient list */
+    .listHeader{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      margin-bottom: 10px;
+    }
+    .select{
+      border: 1px solid rgba(17,24,39,.10);
+      background: rgba(17,24,39,.03);
+      border-radius: 14px;
+      padding: 8px 10px;
+      font-size: 12px;
+      color: var(--ink);
+      outline:none;
+      cursor:pointer;
+    }
+    .plist{
+      display:flex;
+      flex-direction:column;
+      gap: 10px;
+      max-height: 250px;
+      overflow:auto;
+      padding-right: 4px;
+    }
+    .plist::-webkit-scrollbar{ width: 10px; }
+    .plist::-webkit-scrollbar-thumb{
+      background: rgba(17,24,39,.10);
+      border-radius: 999px;
+      border: 2px solid rgba(255,255,255,.55);
+    }
+    .pitem{
+      display:flex;
+      gap: 10px;
+      align-items:center;
+      padding: 10px;
+      border-radius: 18px;
+      border: 1px solid rgba(17,24,39,.10);
+      background: rgba(255,255,255,.72);
+      transition: transform .18s ease, background .18s ease;
+      cursor:pointer;
+    }
+    .pitem:hover{ transform: translateY(-2px); background: rgba(255,255,255,.86); }
+    .pface{
+      width: 38px; height: 38px;
+      border-radius: 14px;
+      border: 1px solid rgba(17,24,39,.10);
+      background: linear-gradient(135deg, rgba(86,182,255,.35), rgba(255,123,176,.25));
+      display:grid;
+      place-items:center;
+      font-weight: 900;
+      color: rgba(17,24,39,.70);
+    }
+    .pmeta{
+      flex:1;
+      min-width: 0;
+    }
+    .pname{
+      margin:0;
+      font-weight: 900;
+      font-size: 13px;
+      white-space:nowrap;
+      overflow:hidden;
+      text-overflow:ellipsis;
+    }
+    .psub{
+      margin:0;
+      font-size: 12px;
+      color: var(--muted);
+      white-space:nowrap;
+      overflow:hidden;
+      text-overflow:ellipsis;
+    }
+    .ptime{
+      font-size: 12px;
+      font-weight: 800;
+      color: rgba(17,24,39,.65);
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: rgba(17,24,39,.04);
+      border: 1px solid rgba(17,24,39,.08);
+    }
+
+    /* Consultation */
+    .consult{
+      display:flex;
+      flex-direction:column;
+      gap: 12px;
+    }
+    .cTop{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap: 10px;
+    }
+    .cPatient{
+      display:flex;
+      gap: 10px;
+      align-items:center;
+    }
+    .bigFace{
+      width: 44px; height: 44px;
+      border-radius: 18px;
+      border: 1px solid rgba(17,24,39,.10);
+      background: linear-gradient(135deg, rgba(124,240,200,.35), rgba(86,182,255,.35));
+      display:grid;
+      place-items:center;
+      font-weight: 950;
+      color: rgba(17,24,39,.70);
+    }
+    .actions{
+      display:flex;
+      gap: 8px;
+    }
+    .btn{
+      border: 1px solid rgba(17,24,39,.10);
+      background: rgba(17,24,39,.03);
+      color: var(--ink);
+      border-radius: 14px;
+      padding: 10px 12px;
+      font-weight: 900;
+      font-size: 12px;
+      cursor:pointer;
+      transition: transform .18s ease;
+      user-select:none;
+      display:flex;
+      align-items:center;
+      gap: 8px;
+    }
+    .btn:hover{ transform: translateY(-2px); }
+    .btn.primary{
+      background: linear-gradient(135deg, rgba(47,140,255,.95), rgba(182,146,255,.90));
+      color: #fff;
+      border-color: rgba(47,140,255,.25);
+      box-shadow: 0 14px 26px rgba(47,140,255,.20);
+    }
+    .twoCol{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .field{
+      border-radius: 18px;
+      border: 1px solid rgba(17,24,39,.10);
+      background: rgba(17,24,39,.03);
+      padding: 10px;
+    }
+    .label{
+      font-size: 11px;
+      color: var(--muted2);
+      font-weight: 900;
+      letter-spacing: .2px;
+      margin-bottom: 6px;
+    }
+    .value{
+      font-size: 12.5px;
+      color: rgba(17,24,39,.78);
+      font-weight: 800;
+      line-height: 1.3;
+    }
+    .notes{
+      border-radius: 18px;
+      border: 1px solid rgba(17,24,39,.10);
+      background: rgba(255,255,255,.72);
+      padding: 10px;
+      min-height: 104px;
+      outline:none;
+      resize: vertical;
+      font-family: var(--font);
+      font-size: 12.8px;
+      color: rgba(17,24,39,.86);
+      line-height: 1.35;
+    }
+
+    /* Dentist Notes (right bottom) */
+    .fun{
+      display:flex;
+      gap: 12px;
+      align-items:flex-start;
+    }
+    .toothy{
+      width: 76px; height: 76px;
+      border-radius: 24px;
+      background:
+        radial-gradient(circle at 30% 30%, rgba(86,182,255,.25), transparent 55%),
+        radial-gradient(circle at 70% 70%, rgba(255,123,176,.22), transparent 55%),
+        linear-gradient(180deg, rgba(255,255,255,.96), rgba(255,255,255,.80));
+      border: 1px solid rgba(17,24,39,.10);
+      display:grid;
+      place-items:center;
+      position:relative;
+      overflow:hidden;
+      box-shadow: 0 14px 26px rgba(0,0,0,.08);
+    }
+    .toothy .t{
+      width: 30px; height: 40px;
+      background: linear-gradient(180deg, #fff, #e8eef8);
+      border: 1px solid rgba(17,24,39,.10);
+      border-radius: 16px 16px 12px 12px;
+      box-shadow: inset 0 -8px 14px rgba(0,0,0,.08);
+      position:relative;
+    }
+    .toothy .t:after{
+      content:"";
+      position:absolute;
+      left: 6px; right: 6px; bottom: -12px; height: 22px;
+      border-radius: 10px;
+      background: linear-gradient(180deg, #f8fbff, #dbe5f4);
+      transform: rotate(8deg);
+      opacity:.95;
+    }
+    .paper{
+      margin-top: 10px;
+      border-radius: 22px;
+      border: 1px solid rgba(17,24,39,.10);
+      background:
+        linear-gradient(180deg, rgba(255,255,255,.92), rgba(255,255,255,.84)),
+        repeating-linear-gradient(
+          to bottom,
+          rgba(47,140,255,.10) 0px,
+          rgba(47,140,255,.10) 1px,
+          transparent 1px,
+          transparent 18px
+        );
+      padding: 12px;
+      min-height: 170px;
+      position:relative;
+      overflow:hidden;
+    }
+    .paper::before{
+      content:"";
+      position:absolute; left: 14px; top: 14px; bottom: 14px; width: 2px;
+      background: rgba(255,123,176,.35);
+      border-radius: 999px;
+    }
+    .paper textarea{
+      width: 100%;
+      height: 120px;
+      border:0;
+      outline:0;
+      background:transparent;
+      resize: none;
+      font-family: var(--font);
+      font-size: 13px;
+      color: rgba(17,24,39,.86);
+      line-height: 18px;
+      padding-left: 12px;
+    }
+    .paper .paperRow{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap: 10px;
+      margin-top: 10px;
+      padding-left: 12px;
+    }
+    .pillBtn{
+      padding: 10px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(17,24,39,.10);
+      background: rgba(255,255,255,.78);
+      font-weight: 900;
+      cursor:pointer;
+      transition: transform .18s ease;
+      font-size: 12px;
+    }
+    .pillBtn:hover{ transform: translateY(-2px); }
+
+    /* Responsive */
+    @media (max-width: 1020px){
+      .grid{ grid-template-columns: 1fr; }
+      .bottom{ grid-template-columns: 1fr; }
+      .heroCanvas{ grid-template-columns: 1fr; }
+    }
+    @media (max-width: 720px){
+      body{ padding: 16px; }
+      .app{ grid-template-columns: 1fr; }
+      .sidebar{ flex-direction:row; justify-content:space-between; padding: 12px; }
+      .spacer{ display:none; }
+      .main{ padding: 12px; }
+      .kpis{ grid-template-columns: 1fr; }
+      .topbar{ flex-wrap:wrap; }
+      .search{ width:100%; }
+    }
+
+    /* Icon masks (inline SVG data) */
+    .i-home{ --icon: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="black"><path d="M12 3l9 8h-3v9h-5v-6H11v6H6v-9H3l9-8z"/></svg>'); }
+    .i-users{ --icon: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="black"><path d="M16 11c1.66 0 3-1.79 3-4s-1.34-4-3-4-3 1.79-3 4 1.34 4 3 4zM8 11c1.66 0 3-1.79 3-4S9.66 3 8 3 5 4.79 5 7s1.34 4 3 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4zm8 0c-.33 0-.71.02-1.12.06 1.16.84 1.12 1.94 1.12 2.94v2h8v-2c0-2.66-5.33-4-8-4z"/></svg>'); }
+    .i-cal{ --icon: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="black"><path d="M7 2h2v2h6V2h2v2h3v18H4V4h3V2zm13 8H6v10h14V10z"/></svg>'); }
+    .i-doc{ --icon: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="black"><path d="M6 2h9l5 5v15a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm8 1v5h5"/></svg>'); }
+    .i-cog{ --icon: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="black"><path d="M19.14 12.94a7.43 7.43 0 0 0 0-1.88l2.03-1.58-1.92-3.32-2.39.96a7.3 7.3 0 0 0-1.63-.94l-.36-2.54H9.13l-.36 2.54c-.58.23-1.12.54-1.63.94l-2.39-.96-1.92 3.32 2.03 1.58a7.43 7.43 0 0 0 0 1.88l-2.03 1.58 1.92 3.32 2.39-.96c.5.4 1.05.71 1.63.94l.36 2.54h5.74l.36-2.54c.58-.23 1.12-.54 1.63-.94l2.39.96 1.92-3.32-2.03-1.58zM12 15.5A3.5 3.5 0 1 1 12 8a3.5 3.5 0 0 1 0 7.5z"/></svg>'); }
+    .i-search{ --icon: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" fill="black" viewBox="0 0 24 24"><path d="M10 2a8 8 0 105.29 14.06l4.33 4.33 1.41-1.41-4.33-4.33A8 8 0 0010 2zm0 2a6 6 0 110 12 6 6 0 010-12z"/></svg>'); }
+    .i-bell{ --icon: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" fill="black" viewBox="0 0 24 24"><path d="M12 22a2 2 0 002-2h-4a2 2 0 002 2zm6-6V11a6 6 0 10-12 0v5L4 18v1h16v-1l-2-2z"/></svg>'); }
+
+    .mini-up{ --mini: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" fill="black" viewBox="0 0 24 24"><path d="M12 4l6 6h-4v10h-4V10H6l6-6z"/></svg>'); }
+    .mini-down{ --mini: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" fill="black" viewBox="0 0 24 24"><path d="M12 20l-6-6h4V4h4v10h4l-6 6z"/></svg>'); }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <div class="app">
+      <!-- Sidebar -->
+      <aside class="sidebar">
+        <div class="brand">BTX</div>
+
+        <div class="sbtn active" title="Dashboard"><span class="i-home"></span></div>
+        <div class="sbtn" title="Pacientes"><span class="i-users"></span></div>
+        <div class="sbtn" title="Agenda"><span class="i-cal"></span></div>
+        <div class="sbtn" title="Documentos"><span class="i-doc"></span></div>
+        <div class="sbtn" title="Configurações"><span class="i-cog"></span></div>
+
+        <div class="spacer"></div>
+
+        <div class="avatar" title="Perfil">
+          <div style="font-weight:900; opacity:.92;">OA</div>
+        </div>
+      </aside>
+
+      <!-- Main -->
+      <main class="main">
+        <!-- Topbar -->
+        <div class="topbar">
+          <div class="search">
+            <span class="i-search" style="color:rgba(17,24,39,.6)"></span>
+            <input id="searchInput" placeholder="Buscar paciente, telefone, procedimento..." />
+          </div>
+          <div class="chip" id="clinicStatus">
+            <div class="dot"></div>
+            <div>
+              <div class="tiny" style="font-weight:900;">Clínica Online</div>
+              <div class="tiny" style="opacity:.8;">Abaetetuba • PA</div>
+            </div>
+          </div>
+          <div class="chip" id="notifyBtn">
+            <span class="i-bell" style="color:rgba(255,255,255,.92)"></span>
+            <div class="tiny" style="font-weight:900;">Alertas</div>
+          </div>
+        </div>
+
+        <div class="grid">
+          <!-- Left: Hero -->
+          <section class="card hero">
+            <div class="greet">
+              <div>
+                <div class="muted">Bom dia 👋</div>
+                <h2>Dr. <span class="name">Orlando</span></h2>
+                <div class="muted">Aqui vai seu resumo rápido do dia, com visão de gestão.</div>
+              </div>
+              <div class="pill" title="Status do dia">Hoje: <b id="todayLabel" style="margin-left:6px;">—</b></div>
+            </div>
+
+            <div class="kpis">
+              <div class="kpi">
+                <div class="muted">Visitas hoje</div>
+                <p class="big" id="kpiVisits">—</p>
+                <div class="pill up"><span class="miniIcon mini-up"></span> +12% vs ontem</div>
+              </div>
+              <div class="kpi" style="background: rgba(86,182,255,.10); border-color: rgba(86,182,255,.18);">
+                <div class="muted">Novos pacientes</div>
+                <p class="big" id="kpiNew">—</p>
+                <div class="pill up"><span class="miniIcon mini-up"></span> +8% na semana</div>
+              </div>
+              <div class="kpi" style="background: rgba(255,123,176,.10); border-color: rgba(255,123,176,.18);">
+                <div class="muted">Retornos</div>
+                <p class="big" id="kpiReturn">—</p>
+                <div class="pill down"><span class="miniIcon mini-down"></span> -3% na semana</div>
+              </div>
+            </div>
+
+            <div class="heroCanvas">
+              <div class="toothArt">
+                <div style="position:absolute; left:14px; top:14px; right:14px; display:flex; justify-content:space-between; gap:10px;">
+                  <div class="pill" style="background:rgba(255,255,255,.75);">
+                    Receita prevista: <b style="margin-left:6px;" id="revForecast">R$ —</b>
+                  </div>
+                  <div class="pill" style="background:rgba(255,255,255,.75);">
+                    Ocupação: <b style="margin-left:6px;" id="occRate">—%</b>
+                  </div>
+                </div>
+
+                <div class="toothRing" aria-hidden="true">
+                  <div class="tooth"></div>
+                </div>
+
+                <div style="position:absolute; bottom:12px; left:14px; right:14px; display:flex; gap:10px; flex-wrap:wrap;">
+                  <div class="pill" style="border-color:rgba(47,140,255,.25); background:rgba(47,140,255,.10);">Prioridade: <b style="margin-left:6px;">Confirmar faltosos</b></div>
+                  <div class="pill" style="border-color:rgba(255,123,176,.25); background:rgba(255,123,176,.10);">Top procedimento: <b style="margin-left:6px;" id="topProc">—</b></div>
+                </div>
+              </div>
+
+              <!-- Right top: Schedule -->
+              <aside class="card pad">
+                <div class="scheduleHeader">
+                  <div>
+                    <div class="muted">Sua agenda</div>
+                    <div style="font-weight:950;" id="monthLabel">—</div>
+                  </div>
+                  <div class="monthNav">
+                    <div class="navBtn" id="prevMonth" title="Mês anterior">‹</div>
+                    <div class="navBtn" id="nextMonth" title="Próximo mês">›</div>
+                  </div>
+                </div>
+
+                <div class="cal" id="calendar">
+                  <!-- injected -->
+                </div>
+
+                <div class="upcoming">
+                  <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                    <div style="font-weight:950;">Próximo</div>
+                    <div class="muted" style="font-weight:900;" id="upDate">—</div>
+                  </div>
+                  <div class="upItem">
+                    <div class="badge">🦷</div>
+                    <div style="min-width:0;">
+                      <div style="font-weight:950;" id="upTitle">—</div>
+                      <div class="muted" id="upSub">—</div>
+                    </div>
+                    <div class="ptime" id="upTime">—</div>
+                  </div>
+                </div>
+              </aside>
+            </div>
+          </section>
+        </div>
+
+        <!-- Bottom section -->
+        <section class="bottom">
+          <!-- Patient List -->
+          <div class="card pad">
+            <div class="listHeader">
+              <div>
+                <div class="muted">Lista de pacientes</div>
+                <div style="font-weight:950;">Hoje</div>
+              </div>
+              <select class="select" id="filterSel">
+                <option value="all">Todos</option>
+                <option value="confirmado">Confirmados</option>
+                <option value="pendente">Pendentes</option>
+                <option value="falta">Faltosos</option>
+              </select>
+            </div>
+            <div class="plist" id="patientList">
+              <!-- injected -->
+            </div>
+          </div>
+
+          <!-- Consultation -->
+          <div class="card pad consult">
+            <div class="cTop">
+              <div>
+                <div class="muted">Consulta</div>
+                <div style="font-weight:950;">Resumo do paciente</div>
+              </div>
+              <div class="actions">
+                <button class="btn" id="btnDoc">📄 Gerar PDF</button>
+                <button class="btn primary" id="btnCheck">✅ Check-in</button>
+              </div>
+            </div>
+
+            <div class="cPatient">
+              <div class="bigFace" id="cFace">—</div>
+              <div style="min-width:0;">
+                <div style="font-weight:950;" id="cName">Selecione um paciente</div>
+                <div class="muted" id="cMeta">—</div>
+              </div>
+              <div class="ptime" id="cTime">—</div>
+            </div>
+
+            <div class="twoCol">
+              <div class="field">
+                <div class="label">Procedimento</div>
+                <div class="value" id="cProc">—</div>
+              </div>
+              <div class="field">
+                <div class="label">Status</div>
+                <div class="value" id="cStatus">—</div>
+              </div>
+              <div class="field">
+                <div class="label">Telefone</div>
+                <div class="value" id="cPhone">—</div>
+              </div>
+              <div class="field">
+                <div class="label">Plano</div>
+                <div class="value" id="cPlan">—</div>
+              </div>
+            </div>
+
+            <div>
+              <div class="label">Observações clínicas</div>
+              <textarea class="notes" id="cNotes" placeholder="Anote evolução, queixa, conduta, materiais, retorno..."></textarea>
+              <div class="muted" style="margin-top:8px;">
+                Dica: isso aqui vira a base da evolução (e dá pra integrar assinatura e anexos depois).
+              </div>
+            </div>
+          </div>
+
+          <!-- Dentist Notes -->
+          <div class="card pad">
+            <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:10px;">
+              <div>
+                <div class="muted">Dentist notes</div>
+                <div style="font-weight:950;">Anotações rápidas</div>
+              </div>
+              <div class="pill" title="Atalho">Ctrl + S</div>
+            </div>
+
+            <div class="fun">
+              <div class="toothy" aria-hidden="true"><div class="t"></div></div>
+              <div style="min-width:0;">
+                <div style="font-weight:950;">Ideias do dia</div>
+                <div class="muted">Guarda checklists, lembretes, e até ideias de marketing.</div>
+              </div>
+            </div>
+
+            <div class="paper">
+              <textarea id="quickNotes" placeholder="• Confirmar retornos
+• Ajustar orçamento
+• Revisões de implante..."></textarea>
+              <div class="paperRow">
+                <button class="pillBtn" id="saveNotes">Salvar</button>
+                <button class="pillBtn" id="clearNotes">Limpar</button>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    // ====== Dados mock (você pode trocar por dados reais depois) ======
+    const patients = [
+      { id: 1, name: "Day Hawkins", role: "Retorno • Avaliação", time: "08:30", status: "confirmado", phone: "(91) 9xxxx-1111", plan: "Particular", proc: "Avaliação + Plano de Tratamento", meta: "32 anos • Sem alergias referidas", notes: "" },
+      { id: 2, name: "Jana Cooper", role: "Clareamento", time: "09:10", status: "pendente", phone: "(91) 9xxxx-2222", plan: "Particular", proc: "Clareamento • Moldagem", meta: "28 anos • Sensibilidade leve", notes: "" },
+      { id: 3, name: "Leslie Alexander", role: "Restauração", time: "10:00", status: "confirmado", phone: "(91) 9xxxx-3333", plan: "Convênio", proc: "Restauração • 16 (oclusal)", meta: "45 anos • HAS controlada", notes: "" },
+      { id: 4, name: "Jenny Wilson", role: "Profilaxia", time: "10:40", status: "falta", phone: "(91) 9xxxx-4444", plan: "Particular", proc: "Profilaxia + Orientação", meta: "19 anos • Primeira consulta", notes: "" },
+      { id: 5, name: "Marvin McKinney", role: "Endodontia", time: "11:30", status: "confirmado", phone: "(91) 9xxxx-5555", plan: "Particular", proc: "Endo • 26 (2ª sessão)", meta: "37 anos • Dor à mastigação", notes: "" },
+      { id: 6, name: "Devon Lane", role: "Implante", time: "14:20", status: "pendente", phone: "(91) 9xxxx-6666", plan: "Particular", proc: "Implante • Planejamento", meta: "51 anos • DM2 (controlado)", notes: "" },
+    ];
+
+    const KPIS = {
+      visits: 790,
+      newPatients: 750,
+      returns: 40,
+      revForecast: 3250,
+      occRate: 87,
+      topProc: "Clareamento"
+    };
+
+    // ====== Helpers ======
+    const $ = (sel) => document.querySelector(sel);
+    const fmtBRL = (v) => v.toLocaleString("pt-BR", { style:"currency", currency:"BRL" });
+
+    function initials(name){
+      const parts = name.trim().split(/\s+/);
+      const a = parts[0]?.[0] || "P";
+      const b = parts[1]?.[0] || parts[0]?.[1] || "X";
+      return (a + b).toUpperCase();
+    }
+
+    // ====== KPIs ======
+    function renderKpis(){
+      $("#kpiVisits").textContent = KPIS.visits;
+      $("#kpiNew").textContent = KPIS.newPatients;
+      $("#kpiReturn").textContent = KPIS.returns;
+      $("#revForecast").textContent = fmtBRL(KPIS.revForecast);
+      $("#occRate").textContent = KPIS.occRate + "%";
+      $("#topProc").textContent = KPIS.topProc;
+    }
+
+    // ====== Patient list render ======
+    function renderPatientList(filter="all", search=""){
+      const list = $("#patientList");
+      list.innerHTML = "";
+
+      const s = search.trim().toLowerCase();
+
+      const filtered = patients.filter(p => {
+        const okFilter = (filter === "all") ? true : (p.status === filter);
+        const okSearch = !s ? true : (
+          p.name.toLowerCase().includes(s) ||
+          p.role.toLowerCase().includes(s) ||
+          p.proc.toLowerCase().includes(s) ||
+          p.phone.toLowerCase().includes(s)
+        );
+        return okFilter && okSearch;
+      });
+
+      filtered.forEach(p => {
+        const el = document.createElement("div");
+        el.className = "pitem";
+        el.dataset.id = p.id;
+
+        el.innerHTML = `
+          <div class="pface">${initials(p.name)}</div>
+          <div class="pmeta">
+            <p class="pname">${p.name}</p>
+            <p class="psub">${p.role}</p>
+          </div>
+          <div class="ptime">${p.time}</div>
+        `;
+
+        el.addEventListener("click", () => selectPatient(p.id));
+        list.appendChild(el);
+      });
+
+      if(filtered.length === 0){
+        const empty = document.createElement("div");
+        empty.className = "muted";
+        empty.style.padding = "12px";
+        empty.textContent = "Nenhum paciente encontrado com esse filtro/pesquisa.";
+        list.appendChild(empty);
+      }
+    }
+
+    // ====== Select patient ======
+    function selectPatient(id){
+      const p = patients.find(x => x.id === id);
+      if(!p) return;
+
+      $("#cFace").textContent = initials(p.name);
+      $("#cName").textContent = p.name;
+      $("#cMeta").textContent = p.meta;
+      $("#cTime").textContent = p.time;
+      $("#cProc").textContent = p.proc;
+      $("#cStatus").textContent = p.status.toUpperCase();
+      $("#cPhone").textContent = p.phone;
+      $("#cPlan").textContent = p.plan;
+      $("#cNotes").value = p.notes || "";
+
+      // highlight selection
+      document.querySelectorAll(".pitem").forEach(el => {
+        el.style.outline = (Number(el.dataset.id) === id) ? "2px solid rgba(47,140,255,.35)" : "none";
+      });
+    }
+
+    // ====== Calendar ======
+    let calDate = new Date();
+
+    function renderCalendar(){
+      const cal = $("#calendar");
+      cal.innerHTML = "";
+
+      const year = calDate.getFullYear();
+      const month = calDate.getMonth();
+
+      const monthNames = ["Janeiro","Fevereiro","Março","Abril","Maio","Junho","Julho","Agosto","Setembro","Outubro","Novembro","Dezembro"];
+      $("#monthLabel").textContent = `${monthNames[month]} ${year}`;
+
+      const dows = ["D","S","T","Q","Q","S","S"];
+      dows.forEach(d=>{
+        const el = document.createElement("div");
+        el.className = "dow";
+        el.textContent = d;
+        cal.appendChild(el);
+      });
+
+      const first = new Date(year, month, 1);
+      const last = new Date(year, month + 1, 0);
+      const startDay = first.getDay();
+      const totalDays = last.getDate();
+
+      // previous month padding
+      const prevLast = new Date(year, month, 0).getDate();
+      for(let i=0; i<startDay; i++){
+        const el = document.createElement("div");
+        el.className = "day muted";
+        el.textContent = (prevLast - startDay + 1 + i);
+        cal.appendChild(el);
+      }
+
+      const today = new Date();
+      for(let d=1; d<=totalDays; d++){
+        const el = document.createElement("div");
+        el.className = "day";
+        el.textContent = d;
+
+        const isToday = (d === today.getDate() && month === today.getMonth() && year === today.getFullYear());
+        if(isToday) el.classList.add("today");
+
+        el.addEventListener("click", () => {
+          // demo: update upcoming date label
+          const dateStr = new Date(year, month, d).toLocaleDateString("pt-BR");
+          $("#upDate").textContent = dateStr;
+        });
+
+        cal.appendChild(el);
+      }
+
+      // fill remaining to complete grid (optional)
+      const cells = cal.children.length;
+      const needed = (7 * 7) - cells; // 7 rows incl dow row
+      for(let i=0; i<Math.max(0, needed); i++){
+        const el = document.createElement("div");
+        el.className = "day muted";
+        el.textContent = (i+1);
+        cal.appendChild(el);
+      }
+    }
+
+    function renderUpcoming(){
+      // pick next confirmed patient
+      const next = patients.find(p => p.status === "confirmado") || patients[0];
+      const now = new Date();
+      $("#upDate").textContent = now.toLocaleDateString("pt-BR");
+      $("#upTitle").textContent = next ? next.name : "—";
+      $("#upSub").textContent = next ? next.proc : "—";
+      $("#upTime").textContent = next ? next.time : "—";
+    }
+
+    // ====== Notes persistence ======
+    const NOTES_KEY = "btx_dental_quicknotes_v1";
+    function loadQuickNotes(){
+      const saved = localStorage.getItem(NOTES_KEY);
+      if(saved) $("#quickNotes").value = saved;
+    }
+    function saveQuickNotes(){
+      localStorage.setItem(NOTES_KEY, $("#quickNotes").value || "");
+      toast("Notas salvas ✅");
+    }
+    function clearQuickNotes(){
+      $("#quickNotes").value = "";
+      localStorage.removeItem(NOTES_KEY);
+      toast("Notas limpas 🧼");
+    }
+
+    // ====== Simple toast ======
+    let toastTimer;
+    function toast(msg){
+      clearTimeout(toastTimer);
+      let t = document.getElementById("toast");
+      if(!t){
+        t = document.createElement("div");
+        t.id = "toast";
+        t.style.position = "fixed";
+        t.style.left = "50%";
+        t.style.bottom = "24px";
+        t.style.transform = "translateX(-50%)";
+        t.style.padding = "12px 14px";
+        t.style.borderRadius = "999px";
+        t.style.background = "rgba(255,255,255,.86)";
+        t.style.color = "rgba(17,24,39,.88)";
+        t.style.fontWeight = "900";
+        t.style.border = "1px solid rgba(17,24,39,.12)";
+        t.style.boxShadow = "0 18px 40px rgba(0,0,0,.22)";
+        t.style.zIndex = "9999";
+        t.style.backdropFilter = "blur(10px)";
+        document.body.appendChild(t);
+      }
+      t.textContent = msg;
+      t.style.opacity = "1";
+      toastTimer = setTimeout(()=> t.style.opacity="0", 2200);
+    }
+
+    // ====== Init ======
+    function init(){
+      // date label
+      const now = new Date();
+      const wd = ["Dom","Seg","Ter","Qua","Qui","Sex","Sáb"][now.getDay()];
+      $("#todayLabel").textContent = `${wd}, ${now.toLocaleDateString("pt-BR")}`;
+
+      renderKpis();
+      renderUpcoming();
+      renderCalendar();
+      renderPatientList();
+
+      // default select first
+      selectPatient(patients[0].id);
+
+      // filters
+      $("#filterSel").addEventListener("change", (e) => {
+        renderPatientList(e.target.value, $("#searchInput").value);
+      });
+
+      // search
+      $("#searchInput").addEventListener("input", (e) => {
+        renderPatientList($("#filterSel").value, e.target.value);
+      });
+
+      // month navigation
+      $("#prevMonth").addEventListener("click", () => {
+        calDate = new Date(calDate.getFullYear(), calDate.getMonth() - 1, 1);
+        renderCalendar();
+      });
+      $("#nextMonth").addEventListener("click", () => {
+        calDate = new Date(calDate.getFullYear(), calDate.getMonth() + 1, 1);
+        renderCalendar();
+      });
+
+      // buttons
+      $("#btnCheck").addEventListener("click", () => toast("Check-in feito ✅ (demo)"));
+      $("#btnDoc").addEventListener("click", () => toast("Gerar PDF 📄 (demo: implementamos depois)"));
+      $("#notifyBtn").addEventListener("click", () => toast("Sem alertas críticos por enquanto 🔔"));
+
+      // quick notes
+      loadQuickNotes();
+      $("#saveNotes").addEventListener("click", saveQuickNotes);
+      $("#clearNotes").addEventListener("click", clearQuickNotes);
+
+      // ctrl+s to save notes
+      document.addEventListener("keydown", (e) => {
+        if((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "s"){
+          e.preventDefault();
+          saveQuickNotes();
+        }
+      });
+
+      // playful clinic status toggle
+      let online = true;
+      $("#clinicStatus").addEventListener("click", () => {
+        online = !online;
+        const dot = $("#clinicStatus .dot");
+        dot.style.background = online ? "var(--mint)" : "var(--amber)";
+        dot.style.boxShadow = online ? "0 0 0 4px rgba(124,240,200,.18)" : "0 0 0 4px rgba(255,210,122,.18)";
+        toast(online ? "Clínica Online ✅" : "Modo Pausa ⏸️");
+      });
+    }
+
+    init();
+  </script>
+</body>
+</html>
